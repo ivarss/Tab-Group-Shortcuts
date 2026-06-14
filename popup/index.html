@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+	<h1>Tab Group Shortcuts</h1>
+
+	<section>
+		<h2><input type="checkbox" id="use-name-cycle" /> Name Cycle</h2>
+		<p class="hint">Seperate names by comma: (🔥, 2, Group 3)</p>
+		<textarea id="name-cycle" rows="3" spellcheck="false"></textarea>
+		<button id="save-name" class="primary">Save</button>
+		<p class="hint">This is the names groups get if there isnt enough tabs from the same domain or domain feature
+			isnt </p>
+	</section>
+	<section>
+		<h2><input type="checkbox" id="use-domain-threshold" /> Domain Threshold</h2>
+		<p class="hint">Number of tabs from a domain to auto name the tabs</p>
+		<div class="number-stepper">
+			<button id="threshold-dec" class="stepper">−</button>
+			<input type="number" id="domain-threshold" name="domain-threshold" min="1">
+			<button id="threshold-inc" class="stepper">+</button>
+		</div>
+	</section>
+
+	<script src="popup.js"></script>
+</body>
+
+</html>

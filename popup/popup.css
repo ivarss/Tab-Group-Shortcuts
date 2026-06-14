@@ -1,0 +1,336 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	--LatteText: hsl(234deg, 16%, 25%);
+	--LatteCrust: #dce0e8;
+	--LatteBase: #eff1f5;
+	--LatteSurface1: #bcc0cc;
+	--LatteOverlay1: #8c8fa1;
+	--LatteH1: hsl(231deg, 67%, 52%);
+	--LatteButtonHover: hsl(197deg, 97%, 46%);
+	--LatteButton: hsl(231deg, 97%, 72%);
+	--LatteSuccess: hsl(183deg, 74%, 35%);
+	--LatteSuccessHover: hsl(109deg, 58%, 40%);
+	--LatteErrorHover: hsl(355deg, 46%, 59%);
+	--LatteError: hsl(0deg, 60%, 67%);
+	--LatteGradient: linear-gradient(45deg, hsl(220deg, 31%, 95%) 0%, hsl(230, 60%, 98%) 50%, hsl(230, 25%, 88%) 100%);
+
+	--MachiatoText: hsl(227deg, 68%, 92%);
+	--MachiatoBase: #24273a;
+	--MachiatoCrust: #181926;
+	--MachiatoSurface1: #494d64;
+	--MachiatoOverlay1: #8087a2;
+	--MachiatoH1: #b7bdf8;
+	--MachiatoButton: hsl(199deg, 66%, 69%);
+	--MachiatoButtonHover: hsl(234deg, 82%, 85%);
+	--MachiatoSuccess: hsl(105deg, 48%, 72%);
+	--MachiatoSuccessHover: hsl(171deg, 47%, 69%);
+	--MachiatoError: hsl(351deg, 74%, 73%);
+	--MachiatoErrorHover: hsl(355deg, 71%, 77%);
+	--MachiatoGradient: linear-gradient(45deg, hsl(236deg, 23%, 12%) 0%, hsl(199deg, 76%, 15%) 50%, hsl(199deg, 76%, 25%) 100%);
+}
+
+body {
+	font-family: system-ui, sans-serif;
+	font-size: 16px;
+	width: 300px;
+	padding: 12px;
+	color: var(--LatteText);
+	background: var(--LatteGradient);
+}
+
+@media (prefers-color-scheme: dark) {
+	body {
+		color: var(--MachiatoText);
+		background: var(--MachiatoGradient);
+	}
+}
+
+h1 {
+	font-size: 18px;
+	font-weight: 600;
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--LatteOverlay1);
+	color: var(--LatteH1)
+}
+
+@media (prefers-color-scheme: dark) {
+	h1 {
+		border-bottom-color: var(--MachiatoOverlay1);
+		color: var(--MachiatoH1);
+	}
+}
+
+section {
+	margin-bottom: 14px;
+}
+
+section:last-of-type {
+	margin-bottom: 0;
+}
+
+h2 {
+	font-size: 13px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--LatteOverlay1);
+	margin-bottom: 4px;
+}
+
+.hint {
+	font-size: 12px;
+	color: var(--LatteOverlay1);
+	margin-bottom: 5px;
+	line-height: 1.4;
+}
+
+.label {
+	font-size: 13px;
+	font-weight: bold;
+	color: var(--LatteOverlay1);
+	margin-bottom: 8px;
+	line-height: 1.4;
+}
+
+textarea {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid var(--LatteOverlay1);
+	border-radius: 4px;
+	font-family: monospace;
+	font-size: 12px;
+	resize: vertical;
+	background: var(--LatteBase);
+	color: inherit;
+	line-height: 1.5;
+}
+
+textarea:focus {
+	outline: none;
+	border-color: var(--LatteButton);
+}
+
+.number-stepper {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+input[type="number"] {
+	width: 64px;
+	padding: 4px 8px;
+	border: 1px solid var(--LatteOverlay1);
+	border-radius: 4px;
+	font-size: 13px;
+	font-family: monospace;
+	background: var(--LatteBase);
+	color: inherit;
+	text-align: center;
+	appearance: textfield;
+}
+
+input[type="number"]:focus {
+	outline: none;
+	border-color: var(--LatteButton);
+}
+
+button.stepper {
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border-radius: 4px;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+	border: 1px solid var(--LatteOverlay1);
+	background: var(--LatteBase);
+	color: var(--LatteText);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+button.stepper:hover {
+	background: var(--LatteSurface1);
+	border-color: var(--LatteSurface1);
+}
+
+@media (prefers-color-scheme: dark) {
+	input[type="number"] {
+		border-color: var(--MachiatoSurface1);
+		background: var(--MachiatoSurface1);
+		color: var(--MachiatoText);
+	}
+
+	input[type="number"]:focus {
+		border-color: var(--MachiatoButton);
+	}
+
+	button.stepper {
+		border-color: var(--MachiatoSurface1);
+		background: var(--MachiatoSurface1);
+		color: var(--MachiatoText);
+	}
+
+	button.stepper:hover {
+		background: var(--MachiatoOverlay1);
+		border-color: var(--MachiatoOverlay1);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	textarea {
+		border-color: var(--MachiatoBase);
+		background: var(--MachiatoSurface1);
+		color: var(--MachiatoText);
+	}
+
+	h2 {
+		color: var(--MachiatoOverlay1);
+	}
+
+	.hint {
+		color: var(--MachiatoOverlay1);
+	}
+
+	textarea:focus {
+		border-color: var(--MachiatoButton);
+	}
+}
+
+.save-controls {
+	display: flex;
+	column-count: 2;
+	column-gap: 6px;
+	gap: 6px;
+	margin-top: 6px;
+	align-items: center;
+}
+
+.controls {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+	align-items: center;
+}
+
+button {
+	padding: 4px 10px;
+	border-radius: 4px;
+	font-size: 13px;
+	font-weight: bold;
+	cursor: pointer;
+	border: 1px solid var(--LatteOverlay1);
+	background: var(--LatteError);
+	color: var(--LatteBase);
+}
+
+button.primary {
+	background: var(--LatteButton);
+	color: var(--LatteBase);
+	border-color: var(--LatteButtonHover);
+	align-self: center;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+#save-name {
+	width: 100%;
+	margin-top: 6px;
+}
+
+button.primary.btn-success {
+	background: var(--LatteSuccess);
+	border-color: var(--LatteSuccessHover);
+}
+
+button.primary.btn-success:hover {
+	background: var(--LatteSuccessHover);
+	border-color: var(--LatteSuccess);
+}
+
+button.primary.btn-error {
+	background: var(--LatteError);
+	border-color: var(--LatteErrorHover);
+}
+
+button.primary.btn-error:hover {
+	background: var(--LatteErrorHover);
+	border-color: var(--LatteError);
+}
+
+button:hover {
+	background: var(--LatteErrorHover);
+}
+
+button.primary:hover {
+	background: var(--LatteButtonHover);
+	border-color: var(--LatteButtonHover);
+}
+
+@media (prefers-color-scheme: dark) {
+	button.primary {
+		background: var(--MachiatoButton);
+		color: var(--MachiatoBase);
+		border-color: var(--MachiatoButton);
+	}
+
+	button.primary:hover {
+		background: var(--MachiatoButtonHover);
+		border-color: var(--MachiatoButton);
+	}
+
+	button.primary.btn-success {
+		background: var(--MachiatoSuccess);
+		border-color: var(--MachiatoSuccessHover);
+	}
+
+	button.primary.btn-success:hover {
+		background: var(--MachiatoSuccessHover);
+		border-color: var(--MachiatoSuccess);
+	}
+
+	button.primary.btn-error {
+		background: var(--MachiatoError);
+		border-color: var(--MachiatoErrorHover);
+	}
+
+	button.primary.btn-error:hover {
+		background: var(--MachiatoErrorHover);
+		border-color: var(--MachiatoError);
+	}
+
+	button {
+		border-color: var(--MachiatoOverlay1);
+		background: var(--MachiatoReset);
+		color: var(--MachiatoBase);
+	}
+
+	button:hover {
+		background: var(--MachiatoResetHover);
+	}
+}
+
+.status {
+	font-size: 11px;
+	color: hsl(109deg, 58%, 40%);
+	margin-top: 4px;
+	min-height: 15px;
+}
+
+.status.error {
+	color: hsl(355deg, 76%, 59%);
+}
+
+@media (prefers-color-scheme: dark) {
+	.status {
+		color: hsl(105deg, 48%, 72%);
+	}
+
+	.status.error {
+		color: hsl(351deg, 74%, 73%);
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"manifest_version": 3,
+	"name": "Tab Group Shortcuts",
+	"version": "1.0",
+	"description": "Keybinds to group and ungroup tabs, Set your keybinds in the extension settings.",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "tab-group-shortcuts@local",
+			"strict_min_version": "139.0",
+			"data_collection_permissions": {
+				"required": [
+					"none"
+				]
+			}
+		}
+	},
+	"permissions": [
+		"tabs",
+		"tabGroups",
+		"storage"
+	],
+	"background": {
+		"scripts": [
+			"background.js"
+		]
+	},
+	"action": {
+		"default_popup": "popup/index.html",
+		"default_title": "Group Selected Tabs"
+	},
+	"commands": {
+		"group-selected-tabs": {
+			"suggested_key": {
+				"default": "Alt+G"
+			},
+			"description": "Groups the currently selected tabs"
+		},
+		"ungroup-selected-tabs": {
+			"suggested_key": {
+				"default": "Alt+Shift+G"
+			},
+			"description": "Ungroup the currently selected tabs"
+		}
+	}
+}
