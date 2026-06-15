@@ -1,8 +1,12 @@
 {
 	"manifest_version": 3,
 	"name": "Tab Group Shortcuts",
-	"version": "1.0",
+	"version": "1.0.1",
 	"description": "Keybinds to group and ungroup tabs, Set your keybinds in the extension settings.",
+	"icons": {
+		"32": "icon.svg",
+		"64": "icon.svg"
+	},
 	"browser_specific_settings": {
 		"gecko": {
 			"id": "tab-group-shortcuts@local",
